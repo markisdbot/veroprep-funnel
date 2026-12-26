@@ -2,12 +2,12 @@
    Swap CHECKOUT_URLS with your live Stripe Payment Links or Shopify Cart Permalinks. */
 
 const CHECKOUT_URLS = {
-  starter: "",         // e.g. "https://buy.stripe.com/..." or "https://yourstore.myshopify.com/cart/VARIANT_ID:1"
-  starter_upsell: "",  // 1x Starter + 1x $29.99 Add-on
-  duo: "",             // 2x Chef Duo ($99.99)
-  duo_upsell: "",      // 2x Duo + 1x $29.99 Add-on ($129.98)
-  trio: "",            // 3x Trio ($129.99)
-  trio_upsell: "",     // 3x Trio + 1x $29.99 Add-on ($159.98)
+  starter: "https://buy.stripe.com/test_14AaEYc8q6C46vyezaafS00",
+  starter_upsell: "https://buy.stripe.com/test_28EcN63BU7G8f24aiUafS01",
+  duo: "https://buy.stripe.com/test_dRmeVe3BUf8A9HKezaafS02",
+  duo_upsell: "https://buy.stripe.com/test_28E3cw0pId0s5ru62EafS03",
+  trio: "https://buy.stripe.com/test_bJe28s8We3pS4nq1MoafS04",
+  trio_upsell: "https://buy.stripe.com/test_8x2bJ2c8q3pScTWezaafS05",
 };
 
 const UPSELL_PRICE = 29.99;
