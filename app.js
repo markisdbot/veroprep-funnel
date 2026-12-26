@@ -1,5 +1,8 @@
-/* VeroPrep™ Interactive Offer Funnel Logic
-   Swap CHECKOUT_URLS with your live Stripe Payment Links or Shopify Cart Permalinks. */
+/* VeroPrep™ Interactive Offer Funnel Logic & Meta Pixel Hooks
+   Swap CHECKOUT_URLS with your live Stripe Payment Links when moving out of Sandbox.
+   Paste your Meta Pixel ID below (e.g. "123456789012345") to activate ViewContent, InitiateCheckout, and Purchase events. */
+
+const META_PIXEL_ID = "";
 
 const CHECKOUT_URLS = {
   starter: "https://buy.stripe.com/test_14AaEYc8q6C46vyezaafS00",
@@ -11,6 +14,45 @@ const CHECKOUT_URLS = {
 };
 
 const UPSELL_PRICE = 29.99;
+
+function trackMeta(eventName, params) {
+  if (typeof window.fbq === "function") {
+    window.fbq("track", eventName, params || {});
+  }
+}
+
+(function initMetaPixel() {
+  if (!META_PIXEL_ID) return;
+  !(function (f, b, e, v, n, t, s) {
+    if (f.fbq) return;
+    n = f.fbq = function () {
+      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+    };
+    if (!f._fbq) f._fbq = n;
+    n.push = n;
+    n.loaded = true;
+    n.version = "2.0";
+    n.queue = [];
+    t = b.createElement(e);
+    t.async = true;
+    t.src = v;
+    s = b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t, s);
+  })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+  window.fbq("init", META_PIXEL_ID);
+  window.fbq("track", "PageView");
+
+  const page = document.body?.dataset?.page || "";
+  if (page === "listicle") {
+    trackMeta("ViewContent", { content_name: "VeroPrep 9-Reasons Listicle" });
+  } else if (page === "offer") {
+    trackMeta("ViewContent", { content_name: "VeroPrep Hybrid Board Offer", currency: "USD", value: 99.99 });
+  } else if (page === "thank-you") {
+    const p = new URLSearchParams(window.location.search);
+    const val = parseFloat(p.get("val") || "99.99");
+    trackMeta("Purchase", { content_name: "VeroPrep Hybrid Board", currency: "USD", value: isNaN(val) ? 99.99 : val });
+  }
+})();
 
 (function initOfferPage() {
   // 1. Gallery thumbnails
@@ -102,16 +144,17 @@ const UPSELL_PRICE = 29.99;
 
   function routeCheckout(includeUpsell) {
     const key = includeUpsell ? `${current.tier}_upsell` : current.tier;
+    const finalPrice = includeUpsell
+      ? +(current.price + UPSELL_PRICE).toFixed(2)
+      : +(current.price + current.ship).toFixed(2);
+    trackMeta("InitiateCheckout", { content_name: key, currency: "USD", value: finalPrice });
     const targetUrl = CHECKOUT_URLS[key];
     if (targetUrl) {
       window.location.href = targetUrl;
       return;
     }
-    const finalPrice = includeUpsell
-      ? (current.price + UPSELL_PRICE).toFixed(2)
-      : (current.price + current.ship).toFixed(2);
     checkoutStatus.textContent =
-      `Preview Mode: Ready to redirect to Stripe/Shopify checkout for "${key}" ($${finalPrice}). Add your live link in web/app.js -> CHECKOUT_URLS.${key}.`;
+      `Preview Mode: Ready to redirect to Stripe/Shopify checkout for "${key}" ($${finalPrice.toFixed(2)}). Add your live link in web/app.js -> CHECKOUT_URLS.${key}.`;
     checkoutStatus.style.display = "block";
   }
 
