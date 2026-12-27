@@ -2,7 +2,7 @@
    Swap CHECKOUT_URLS with your live Stripe Payment Links when moving out of Sandbox.
    Paste your Meta Pixel ID below (e.g. "123456789012345") to activate ViewContent, InitiateCheckout, and Purchase events. */
 
-const META_PIXEL_ID = "";
+const META_PIXEL_ID = "1485337013793048";
 
 const CHECKOUT_URLS = {
   starter: "https://buy.stripe.com/test_14AaEYc8q6C46vyezaafS00",
