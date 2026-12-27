@@ -5,12 +5,12 @@
 const META_PIXEL_ID = "1485337013793048";
 
 const CHECKOUT_URLS = {
-  starter: "https://buy.stripe.com/test_14AaEYc8q6C46vyezaafS00",
-  starter_upsell: "https://buy.stripe.com/test_28EcN63BU7G8f24aiUafS01",
-  duo: "https://buy.stripe.com/test_dRmeVe3BUf8A9HKezaafS02",
-  duo_upsell: "https://buy.stripe.com/test_28E3cw0pId0s5ru62EafS03",
-  trio: "https://buy.stripe.com/test_bJe28s8We3pS4nq1MoafS04",
-  trio_upsell: "https://buy.stripe.com/test_8x2bJ2c8q3pScTWezaafS05",
+  starter: "https://buy.stripe.com/6oUaEYgtU2xRfBE6vaafS05",
+  starter_upsell: "https://buy.stripe.com/9B6aEYdhI2xRcps2eUafS04",
+  duo: "https://buy.stripe.com/dRm6oI7Xo1tN4X0cTyafS02",
+  duo_upsell: "https://buy.stripe.com/14A28sfpQ8Wf4X05r6afS01",
+  trio: "https://buy.stripe.com/14A4gA91sc8r9dg5r6afS03",
+  trio_upsell: "https://buy.stripe.com/8x28wQcdEgoH4X06vaafS00",
 };
 
 const UPSELL_PRICE = 29.99;
